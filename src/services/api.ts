@@ -202,5 +202,26 @@ async getMessages(matchId: string): Promise<any[]> {
       console.error("Erro ao comentar:", error);
     }
   },
+  // --- PERFIL ---
+  async updateProfile(userId: string, username: string, avatarUrl?: string) {
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ username: username, avatar_url: avatarUrl })
+        .eq('id', userId);
+        
+      if (error) {
+        console.error("Erro ao atualizar perfil:", error);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  },
+  async getProfile(userId: string) {
+    const { data } = await supabase.from('profiles').select('*').eq('id', userId).single();
+    return data;
+  },
 };
  // <--- O objeto 'api' só fecha aqui no final de tudo!
